@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Perfil del usuario con información básica y rol",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Registro de avance del estudiante en el curso, lecciones, última ubicación y evaluaciones",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "completedLessons": { "type": "array", "items": { "type": "string" } },
+        "lastVisitedModuleId": { "type": "string" },
+        "lastVisitedLessonId": { "type": "string" },
+        "lastVisitedTab": { "type": "string" },
+        "lastVisitedAt": { "type": "string", "format": "date-time" },
+        "quizScores": { "type": "object" },
+        "simulationScores": { "type": "object" },
+        "evaluationsHistory": { "type": "array" },
+        "examPassed": { "type": "boolean" },
+        "certificate": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Ranking y puntajes de Speed Quiz de la comunidad",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "score": { "type": "number" },
+        "streak": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "score"]
+    },
+    "PropertyFolder": {
+      "title": "PropertyFolder",
+      "description": "Carpeta de título y Due Diligence de propiedad inmobiliaria",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "propertyName": { "type": "string" },
+        "propertyType": { "type": "string", "enum": ["casa", "departamento", "herencia", "terreno"] },
+        "address": { "type": "string" },
+        "comuna": { "type": "string" },
+        "siiRole": { "type": "string" },
+        "priceUF": { "type": "number" },
+        "ownerName": { "type": "string" },
+        "ownerRut": { "type": "string" },
+        "ownerPhone": { "type": "string" },
+        "status": { "type": "string", "enum": ["captacion", "en_estudio", "promesada", "escriturada", "archivada"] },
+        "checkedDocs": { "type": "object" },
+        "docNotes": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "propertyName"]
+    },
+    "SavedLegalDocument": {
+      "title": "SavedLegalDocument",
+      "description": "Borradores de contratos y documentos legales guardados",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "propertyFolderId": { "type": "string" },
+        "templateId": { "type": "string" },
+        "templateTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "customTitle": { "type": "string" },
+        "formValues": { "type": "object" },
+        "renderedContent": { "type": "string" },
+        "clientName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "templateId", "customTitle"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "entity": "User",
+      "description": "Perfiles de usuarios autenticados"
+    },
+    "/user_progress/{userId}": {
+      "entity": "UserProgress",
+      "description": "Progreso de estudio y certificados por usuario"
+    },
+    "/leaderboard/{entryId}": {
+      "entity": "LeaderboardEntry",
+      "description": "Tabla de clasificación de desafíos de velocidad"
+    },
+    "/property_folders/{folderId}": {
+      "entity": "PropertyFolder",
+      "description": "Carpetas de propiedades y Due Diligence de usuarios"
+    },
+    "/saved_documents/{docId}": {
+      "entity": "SavedLegalDocument",
+      "description": "Contratos y mandatos guardados por los corredores"
+    }
+  }
+}

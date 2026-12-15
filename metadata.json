@@ -1,0 +1,6 @@
+{
+  "name": "Curso de Corretaje de Propiedades",
+  "description": "Plataforma interactiva de formación profesional en corretaje de propiedades: captación estratégica, gestión legal y due diligence, marketing inmobiliario efectivo, simuladores y herramientas prácticas de gestión.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
